@@ -1,0 +1,5 @@
+through 3000000 {'length_candidates': 1543, 'mod9_candidates': 171, 'prefix_rejection': 171}
+range 2990001 3000000
+totals {'length_candidates': 1543, 'mod9_candidates': 171, 'prefix_rejection': 171}
+least_prefix_margin (55648, 2995046, 462455, 115677, 518103)
+mod9_sha256 77314333d23ea54887a06b400cd50a7b2c54c1d56f97601a6ce50aa06e2e6b29

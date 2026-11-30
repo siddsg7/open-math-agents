@@ -1,0 +1,4 @@
+through 3000000 {'mod9_candidates': 171, 'suffix_rejection': 171}
+range 2990001 3000000
+totals {'mod9_candidates': 171, 'suffix_rejection': 171}
+mod9_sha256 77314333d23ea54887a06b400cd50a7b2c54c1d56f97601a6ce50aa06e2e6b29

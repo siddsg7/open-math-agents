@@ -1,0 +1,24 @@
+through 1100000 {'length_candidates': 16563, 'mod9_candidates': 1830, 'prefix_rejection': 1830}
+through 1200000 {'length_candidates': 33046, 'mod9_candidates': 3675, 'prefix_rejection': 3675}
+through 1300000 {'length_candidates': 49450, 'mod9_candidates': 5497, 'prefix_rejection': 5497}
+through 1400000 {'length_candidates': 65764, 'mod9_candidates': 7305, 'prefix_rejection': 7305}
+through 1500000 {'length_candidates': 82020, 'mod9_candidates': 9092, 'prefix_rejection': 9092}
+through 1600000 {'length_candidates': 98294, 'mod9_candidates': 11000, 'prefix_rejection': 11000}
+through 1700000 {'length_candidates': 114370, 'mod9_candidates': 12782, 'prefix_rejection': 12782}
+through 1800000 {'length_candidates': 130381, 'mod9_candidates': 14572, 'prefix_rejection': 14572}
+through 1900000 {'length_candidates': 146347, 'mod9_candidates': 16327, 'prefix_rejection': 16327}
+through 2000000 {'length_candidates': 162263, 'mod9_candidates': 18101, 'prefix_rejection': 18101}
+through 2100000 {'length_candidates': 178121, 'mod9_candidates': 19872, 'prefix_rejection': 19872}
+through 2200000 {'length_candidates': 193956, 'mod9_candidates': 21625, 'prefix_rejection': 21625}
+through 2300000 {'length_candidates': 209700, 'mod9_candidates': 23368, 'prefix_rejection': 23368}
+through 2400000 {'length_candidates': 225363, 'mod9_candidates': 25128, 'prefix_rejection': 25128}
+through 2500000 {'length_candidates': 241009, 'mod9_candidates': 26858, 'prefix_rejection': 26858}
+through 2600000 {'length_candidates': 256629, 'mod9_candidates': 28558, 'prefix_rejection': 28558}
+through 2700000 {'length_candidates': 272162, 'mod9_candidates': 30280, 'prefix_rejection': 30280}
+through 2800000 {'length_candidates': 287692, 'mod9_candidates': 32014, 'prefix_rejection': 32014}
+through 2900000 {'length_candidates': 303174, 'mod9_candidates': 33730, 'prefix_rejection': 33730}
+through 3000000 {'length_candidates': 318645, 'mod9_candidates': 35432, 'prefix_rejection': 35432}
+range 1000001 3000000
+totals {'length_candidates': 318645, 'mod9_candidates': 35432, 'prefix_rejection': 35432}
+least_prefix_margin (18919, 1016014, 169141, 42349, 188060)
+mod9_sha256 7ecb2b56c8f6b2d417d8ab3edbe8558ffedc95b6cfaee13f2f570d84d8b51752

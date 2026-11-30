@@ -1,0 +1,7 @@
+fixed 1 1
+fixed 2 5
+through 100000 {'full_checks': 2483, 'length_candidates': 22184, 'mod9_candidates': 2483, 'nontrivial_length_fixed': 1}
+range 1 110000
+totals {'full_checks': 2724, 'length_candidates': 24161, 'mod9_candidates': 2724, 'nontrivial_length_fixed': 1}
+least_prefix_margin None
+mod9_sha256 ed858ecf8841bf330e517511355926b610ae88de18dad8b3d5aa8b6407082f61

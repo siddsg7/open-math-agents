@@ -1,0 +1,15 @@
+fixed 1 1
+fixed 2 5
+through 100000 {'full_checks': 21, 'mod9_candidates': 2483, 'nontrivial_length_fixed': 1, 'suffix_rejection': 2462}
+through 200000 {'full_checks': 21, 'mod9_candidates': 4636, 'nontrivial_length_fixed': 1, 'suffix_rejection': 4615}
+through 300000 {'full_checks': 21, 'mod9_candidates': 6700, 'nontrivial_length_fixed': 1, 'suffix_rejection': 6679}
+through 400000 {'full_checks': 21, 'mod9_candidates': 8691, 'nontrivial_length_fixed': 1, 'suffix_rejection': 8670}
+through 500000 {'full_checks': 21, 'mod9_candidates': 10656, 'nontrivial_length_fixed': 1, 'suffix_rejection': 10635}
+through 600000 {'full_checks': 21, 'mod9_candidates': 12571, 'nontrivial_length_fixed': 1, 'suffix_rejection': 12550}
+through 700000 {'full_checks': 21, 'mod9_candidates': 14520, 'nontrivial_length_fixed': 1, 'suffix_rejection': 14499}
+through 800000 {'full_checks': 21, 'mod9_candidates': 16353, 'nontrivial_length_fixed': 1, 'suffix_rejection': 16332}
+through 900000 {'full_checks': 21, 'mod9_candidates': 18230, 'nontrivial_length_fixed': 1, 'suffix_rejection': 18209}
+through 1000000 {'full_checks': 21, 'mod9_candidates': 20099, 'nontrivial_length_fixed': 1, 'suffix_rejection': 20078}
+range 1 1000000
+totals {'full_checks': 21, 'mod9_candidates': 20099, 'nontrivial_length_fixed': 1, 'suffix_rejection': 20078}
+mod9_sha256 4f2c9711e6cfe8c763d1ed3c7677269ed1853e962522746e46f19827ec1135de
