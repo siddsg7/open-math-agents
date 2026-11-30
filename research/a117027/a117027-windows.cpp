@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
@@ -69,7 +70,8 @@ std::vector<uint32_t> base_primes(uint64_t limit) {
     return primes;
 }
 
-void window(uint64_t lower, uint64_t upper, const std::vector<uint32_t>& base, bool verify_all) {
+void window(uint64_t lower, uint64_t upper, const std::vector<uint32_t>& base, bool verify_all,
+            std::ostream* prime_output = nullptr) {
     const uint64_t start = lower | 1;
     std::vector<bool> composite((upper - start) / 2 + 1);
     for (uint64_t prime : base) {
@@ -101,6 +103,7 @@ void window(uint64_t lower, uint64_t upper, const std::vector<uint32_t>& base, b
     uint64_t last[3] = {};
     for (uint64_t n = start; n <= upper; n += 2) {
         if (composite[(n - start) / 2]) continue;
+        if (prime_output) prime_output->write(reinterpret_cast<const char*>(&n), sizeof(n));
         if (position >= 3) {
             auto& phase = counts[(position - 3) % 4];
             const auto left = static_cast<__uint128_t>(last[0]) * n;
@@ -129,17 +132,36 @@ void window(uint64_t lower, uint64_t upper, const std::vector<uint32_t>& base, b
 }  // namespace
 
 int main(int argc, char** argv) {
-    const bool verify_largest = argc == 2 && std::string_view(argv[1]) == "--verify-largest-window";
-    if (argc != 1 && !verify_largest) {
-        std::cerr << "Usage: windows [--verify-largest-window]\n";
+    const bool verify_largest = (argc == 2 || argc == 3) &&
+                                std::string_view(argv[1]) == "--verify-largest-window";
+    const bool verify_export = argc == 4 && std::string_view(argv[1]) == "--verify-largest-primes";
+    const bool export_primes = verify_export || (argc == 4 && std::string_view(argv[1]) == "--largest-primes");
+    if (argc != 1 && !verify_largest && !export_primes) {
+        std::cerr << "Usage: windows [--verify-largest-window [prime-file] | "
+                     "--largest-primes prime-file windows | --verify-largest-primes prime-file windows]\n";
         return 2;
     }
     constexpr uint64_t width = 100000000;
     const std::vector<uint64_t> starts = {1000000000ULL, 1000000000000ULL, 1000000000000000ULL,
                                          10000000000000000ULL, 100000000000000000ULL,
                                          1000000000000000000ULL};
-    const auto base = base_primes(integer_sqrt(starts.back() + width - 1));
+    const uint64_t window_count = export_primes ? std::stoull(argv[3]) : 1;
+    if (window_count < 1 || window_count > 100) throw std::runtime_error("expected 1 to 100 windows");
+    const auto base = base_primes(integer_sqrt(starts.back() + width * window_count - 1));
     std::cout << "lower,upper,primes,phase,positive,negative,outer_tie,outer_increase,outer_decrease\n";
-    if (verify_largest) window(starts.back(), starts.back() + width - 1, base, true);
-    else for (const auto start : starts) window(start, start + width - 1, base, false);
+    if (verify_largest || export_primes) {
+        std::ofstream prime_output;
+        if (argc >= 3) {
+            prime_output.exceptions(std::ios::failbit | std::ios::badbit);
+            prime_output.open(argv[2], std::ios::binary);
+        }
+        for (uint64_t i = 0; i < window_count; ++i) {
+            const uint64_t start = starts.back() + width * i;
+            window(start, start + width - 1, base, verify_largest || verify_export,
+                   argc >= 3 ? &prime_output : nullptr);
+        }
+        if (prime_output.is_open()) prime_output.close();
+    } else {
+        for (const auto start : starts) window(start, start + width - 1, base, false);
+    }
 }
