@@ -6,6 +6,8 @@ m-n>k^{40/21-\eta}.
 \]
 This improves the [\(17/10\) exponent](seventeen-tenths-gap.md). The proof counts all sufficiently large shared divisors by two complementary estimates. Its only result on the distribution of primes beyond the elementary upper bound for \(\pi(x)\) is the Baker–Harman–Pintz prime-gap theorem. [Erdős Problem 677](https://www.erdosproblems.com/677) · [Baker–Harman–Pintz, Theorem 1](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf)
 
+The [rational constraint on the quotients](near-quadratic-gap.md) improves this to exponent \(2-\eta\).
+
 ## Consequences of a collision
 
 Suppose a collision has \(d=m-n\le k^{40/21-\eta}\), and write
