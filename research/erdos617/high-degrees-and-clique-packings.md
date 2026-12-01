@@ -4,7 +4,7 @@ Suppose an \(r\)-coloring of the edges of \(K_{r^2+1}\) is balanced, meaning eve
 \[
 t\le r-1,\qquad h\ge 1+\left\lceil\frac{r-t}{8}\right\rceil.
 \]
-In particular, every color graph in a hypothetical counterexample to [Erdős Problem 617](https://www.erdosproblems.com/617) has at least two vertices of degree greater than \(r\). A color graph with only a few such vertices must have many disjoint \(K_r\)'s among its other vertices.
+In particular, every color graph in a hypothetical counterexample to [Erdős Problem 617](https://www.erdosproblems.com/617) has at least two vertices of degree greater than \(r\). Combining the inequality with the hereditary density bounds gives the stronger estimate \(h>1+(r/4096)^{1/5}/8\). A color graph with only a few such vertices must have many disjoint \(K_r\)'s among its other vertices.
 
 ## The bounded-degree part
 
@@ -33,3 +33,14 @@ If \(t=1\), a set \(S\) of size \(r\) fails to extend only if it blocks every ve
 If \(t=2\), each clique has a nonempty list after deleting neighbors of \(S\). The two lists lack an independent choice only if both are singletons whose two vertices are adjacent. A failure therefore uses one edge between the two cliques, and all other vertices of the first clique have a neighbor in \(S\). Because each clique vertex has at most one outside neighbor in \(H\), the failed configuration forces there to be only one edge between the two cliques. The set \(S\) must be exactly the \(r-1\) distinct outside neighbors in \(R\) of the first clique's remaining vertices. Again at most one \(S\) fails. In both cases a different \(S\) extends to an independent set of size \(r+1\).
 
 This proves \(h\ge 1+(r-t)/8\), and integrality gives the stated bound.
+
+## A growing lower bound in every color
+
+Write \(a=r-t\), and let \(W\) be the set of all vertices outside the packed cliques, including the deleted vertices. If \(t\ge3\), any independent \((a+1)\)-set in \(G[W]\) would leave at least \(r-(a+1)=t-1\ge2\) candidates in each clique. The same matching argument would extend it to size \(r+1\). Consequently \(|W|=ar+1\) and \(\alpha(G[W])\le a\). The case \(a=1\) would give a monochromatic \(K_{r+1}\), so \(a\ge2\).
+
+For every vertex set \(U\), each of the other colors has independence number at most \(r\) on \(U\). By Turán's theorem it has at least \(T_r(|U|)\) edges there, where \(T_r(s)\) counts the edges in the union of \(r\) cliques of balanced sizes with total order \(s\). Thus \(e(G[U])\le\binom{|U|}{2}-(r-1)T_r(|U|)\). The quantitative residual obstruction applied to \(G[W]\) under these hereditary caps gives \(r<4096a^5\). If \(t\le2\), then \(a\ge r-2>(r/4096)^{1/5}\) holds directly. In either case \(h\ge1+a/8>1+(r/4096)^{1/5}/8\). [Independent investigation, Appendix A](https://erdosproblems.ai/wiki/research/erdos_617/independent/small_independence_and_packing_obstructions)
+
+There is also a restriction on the neighborhoods of the deleted vertices if \(t\ge3\). Let \(U\) be an independent set of \(j\le a\) deleted vertices. If \(|R\setminus N_G(U)|>(r-1/8)(a-j)\), the fractional coloring bound supplies \(a-j+1\) more independent vertices there. Along with \(U\), they form an independent \((a+1)\)-set in \(W\), which was just ruled out. Thus
+\[
+|N_G(U)\cap R|\ge jr+1-h+\frac{a-j}{8}.
+\]
