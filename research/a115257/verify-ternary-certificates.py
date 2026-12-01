@@ -40,13 +40,28 @@ def verify_odd(exponent, factorization):
     assert product == modulus - 1
 
 
+def verify_padding(exponent, block_size, suffix, two_power):
+    base_degree = 3**exponent
+    assert exponent in EVEN_EXPONENTS
+    assert (block_size - 1) // 2 <= suffix < block_size
+    assert block_size + suffix == 2**two_power
+    assert base_degree % (2**two_power) == 1
+    return block_size * base_degree + suffix
+
+
 def main():
     for exponent in EVEN_EXPONENTS:
         verify_even(exponent)
     for exponent, factorization in ODD_FACTOR_CERTIFICATES.items():
         verify_odd(exponent, factorization)
     print(f"Verified {len(EVEN_EXPONENTS)} even and {len(ODD_FACTOR_CERTIFICATES)} odd exponents.")
-    print(f"Largest certified degree is 3^{max(EVEN_EXPONENTS)}.")
+    print(f"Largest certified ternary degree is 3^{max(EVEN_EXPONENTS)}.")
+    unweighted = [verify_padding(t, 3, 1, 2) for t in EVEN_EXPONENTS]
+    both = [verify_padding(t, 9, 7, 4) for t in (4, 16, 60, 132, 320, 696, 1252)]
+    both.append(verify_padding(320, 81, 47, 7))
+    assert len(set(unweighted)) == len(unweighted) and len(set(both)) == len(both)
+    assert max(both) == 3**1254 + 7
+    print(f"Verified padding for {len(unweighted)} unweighted degrees and {len(both)} degrees for both families.")
 
 
 if __name__ == "__main__":
