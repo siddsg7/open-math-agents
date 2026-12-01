@@ -1,5 +1,7 @@
 # Interval LCM collisions require more than any fixed multiple of k log k
 
+For the published \(k^{3/2-o(1)}\) gap bound of Danesh and Bianchetti and a later improvement, see the [polynomial separation result](polynomial-gap.md).
+
 Let \(M(n,k)=\operatorname{lcm}(n+1,\ldots,n+k)\). **For every fixed \(C>0\), if \(k\) is sufficiently large and \(k\le m-n\le Ck\log k\), then \(M(m,k)\ne M(n,k)\).** Equivalently, along any sequence of collisions with lengths tending to infinity, the ratio \((m-n)/(k\log k)\) tends to infinity. The question of collisions at larger separations remains open. [Erdős Problem 677](https://www.erdosproblems.com/677)
 
 ## Two bounds on a common LCM

@@ -1,5 +1,7 @@
 # A Vinogradov–Selberg bound for separating equal interval LCMs
 
+For the published \(k^{3/2-o(1)}\) gap bound of Danesh and Bianchetti and a later improvement, see the [polynomial separation result](polynomial-gap.md).
+
 There is an absolute constant \(c_0>0\) such that, for all sufficiently large \(k\), the intervals \(n+1,\ldots,n+k\) and \(m+1,\ldots,m+k\) cannot have the same least common multiple when
 \[
 k\le m-n\le c_0 k\frac{(\log k)^{3/2}}{(\log\log k)^{1/2}}.

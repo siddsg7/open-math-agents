@@ -1,5 +1,7 @@
 # A growing lower bound on the separation of equal interval LCMs
 
+For the published \(k^{3/2-o(1)}\) gap bound of Danesh and Bianchetti and a later improvement, see the [polynomial separation result](polynomial-gap.md).
+
 Let \(M(n,k)=\operatorname{lcm}(n+1,\ldots,n+k)\). If \(m\ge n+k\) and \(M(m,k)=M(n,k)\), then for large \(k\)
 \[
 m-n\ge k\log k-O\bigl(k\log k\,e^{-c\sqrt{\log k}}\bigr)

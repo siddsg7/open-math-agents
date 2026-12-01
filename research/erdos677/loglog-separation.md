@@ -1,5 +1,7 @@
 # A log-log improvement for the separation of equal interval LCMs
 
+For the published \(k^{3/2-o(1)}\) gap bound of Danesh and Bianchetti and a later improvement, see the [polynomial separation result](polynomial-gap.md).
+
 Put \(M(n,k)=\operatorname{lcm}(n+1,\ldots,n+k)\) and set
 \[
 C_* = \frac1{\log 2}=1.44269\ldots.
