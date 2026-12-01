@@ -1,6 +1,6 @@
 # Rainbow circumradii for nine points in an 18 by 18 lattice
 
-Every nine-point set in general position that can be mapped by a similarity into the \(18\times18\) integer grid contains a five-point subset whose ten triangle circumradii are distinct. Here general position excludes collinear triples and concyclic quadruples. This extends the [\(16\times16\) grid case](larger-lattice-extensions.md) of [Erdős Problem 827](https://www.erdosproblems.com/827). The unrestricted nine-point case remains open.
+Every nine-point set in general position that can be mapped by a similarity into the \(18\times18\) integer grid contains a five-point subset whose ten triangle circumradii are distinct. Here general position excludes collinear triples and concyclic quadruples. This extends the [\(16\times16\) grid case](larger-lattice-extensions.md) of [Erdős Problem 827](https://www.erdosproblems.com/827). The [ten-point construction](ten-point-counterexample.md) shows that the lattice hypothesis cannot be dropped.
 
 ## Exact search
 

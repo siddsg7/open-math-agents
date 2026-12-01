@@ -5,7 +5,7 @@ A five-point set is rainbow if its ten triangles have pairwise distinct circumra
 1. If nine points include eight that can be mapped by a similarity into the \(12\times12\) integer grid, then the nine points contain a rainbow five. The ninth point may be anywhere in the real plane.
 2. If all nine points can be mapped by a similarity into the \(16\times16\) integer grid, they contain a rainbow five.
 
-These extend the [\(10\times10\) arbitrary-point and \(14\times14\) grid results](README.md) for [Erdős Problem 827](https://www.erdosproblems.com/827). The unrestricted nine-point case remains open.
+These extend the [\(10\times10\) arbitrary-point and \(14\times14\) grid results](README.md) for [Erdős Problem 827](https://www.erdosproblems.com/827). The [ten-point construction](ten-point-counterexample.md) shows that the lattice hypothesis cannot be dropped. The [14 by 14 lattice result](fourteen-grid-sharp-threshold.md) gives the sharp eleven-point threshold when only eight points are constrained to that grid.
 
 ## Grid search and exact elimination
 
