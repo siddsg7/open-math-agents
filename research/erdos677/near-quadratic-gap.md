@@ -6,6 +6,8 @@ M(n,k)=M(m,k)\quad\Longrightarrow\quad m-n>k^{2-\eta}.
 \]
 This improves the [\(40/21\) exponent](common-divisor-gap.md). The proof first shows that a hypothetical collision at distance at most \(k^{2-\eta}\) must have \(m\asymp_\eta m-n\). It then forces almost all large primes shared by the two blocks to have their later multiples in one residue class. The remaining terms have too much prime-factor weight for a collision. [Erdős Problem 677](https://www.erdosproblems.com/677)
 
+The [quadratic-over-logarithm bound](quadratic-over-log-gap.md) sharpens the gap and gives a separate lower bound for the position of the later block.
+
 ## Reducing to comparable positions and differences
 
 Suppose there is a collision with \(d=m-n\le k^{2-\eta}\), for some fixed \(\eta>0\). Put \(L=M(m,k)=M(n,k)\). The [factorial bounds](polynomial-gap.md) and the [Baker–Harman–Pintz theorem](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf) give
