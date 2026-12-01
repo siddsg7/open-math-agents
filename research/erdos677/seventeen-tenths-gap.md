@@ -6,6 +6,8 @@ m-n>k^{17/10-\eta}.
 \]
 This improves the [exponent \(112/73\)](polynomial-gap.md) and the published \(3/2-o(1)\) bound. The improvement comes from counting primes dividing a difference in a band where the individual quotient intervals can be too short for a uniform prime number theorem. [Erdős Problem 677](https://www.erdosproblems.com/677) · [Danesh–Bianchetti, Theorem 23](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf)
 
+The [common-divisor argument](common-divisor-gap.md) gives the stronger exponent \(40/21\).
+
 ## A reciprocal sum over primes
 
 Write \(e(x)=\exp(2\pi i x)\). Let \(I\subset[Y,2Y]\) be an interval, let \(W\ne0\), and put \(F=|W|/Y\). For \(1\le F\le Y/10\) one has
