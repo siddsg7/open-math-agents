@@ -1,0 +1,5 @@
+graph/exponent pairs 176
+second Elser number ((0, 1), (1, 2), (2, 3)) 2
+second Elser number ((0, 1), (0, 2), (0, 3)) 0
+second Elser number ((0, 1), (1, 2), (2, 3), (3, 0)) 12
+second Elser number ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)) 24

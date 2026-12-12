@@ -1,0 +1,1 @@
+words, distinct thresholds, early terminations (1240, 167, 138)

@@ -1,0 +1,2 @@
+5273 square graph incidence matrices checked: [(0, 2568), (2, 2695), (4, 10)]
+Gram counterexample determinant -8, checked 720 column permutations
