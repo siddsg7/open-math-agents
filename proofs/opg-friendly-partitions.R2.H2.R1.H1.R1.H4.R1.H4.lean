@@ -7767,10 +7767,24 @@ def slots (step:MSt→MSt) (code:MSt→Nat):=
 def blob (k:Nat):=slots moveMesh encoded 2048 (mark k)
 lemma mask82 (x:Nat):Nat.land x 4835703278458516698824703=x%2^82:=
  Nat.and_two_pow_sub_one_eq_mod x 82
+def idxF (f:Nat→Nat):Nat→Nat
+ | 0=>f 0
+ | i+1=>f (i+1)
+def sliced (tbl:Nat→Nat) (n:Nat):Nat:=
+ Nat.land (Nat.shiftRight (tbl (Nat.div n 32)) (Nat.mul 5184 (Nat.mod n 32))) (Nat.sub (Nat.shiftLeft 1 5184) 1)
 def slot (table:Nat→Nat) (k:Nat):=
- Nat.land (Nat.shiftRight (table (Nat.div k 2048)) (Nat.mul 81 (Nat.mod k 2048))) 2417851639229258349412351
+ Nat.land (Nat.shiftRight (idxF (sliced table) (Nat.div k 64)) (Nat.mul 81 (Nat.mod k 64))) 2417851639229258349412351
+set_option maxRecDepth 16000 in
 lemma slotE (table:Nat→Nat) (k:Nat):slot table k=(
- (table (k/2048)>>>(81*(k%2048))) % (2^81)):=Nat.and_two_pow_sub_one_eq_mod _ 81
+ (table (k/2048)>>>(81*(k%2048))) % (2^81)):=by
+ have e (i:Nat):idxF (sliced table) i=sliced table i:=by cases i <;> rfl
+ rw [show slot table k=(idxF (sliced table) (k/64)>>>(81*(k%64)))%2^81 from Nat.and_two_pow_sub_one_eq_mod _ 81,e]
+ have g (n:Nat):sliced table n=(table (n/32)>>>(5184*(n%32)))%2^5184:=Nat.and_two_pow_sub_one_eq_mod _ 5184
+ rw [g,Nat.div_div_eq_div_mul,show 81*(k%2048)=5184*(k/64%32)+81*(k%64) by omega,Nat.shiftRight_add]
+ generalize he:81*(k%64)=r
+ have hr:r+81≤5184:=by omega
+ simp only [Nat.shiftRight_eq_div_pow]
+ rw [show (2:Nat)^5184=2^r*2^(5184-r) by rw [←pow_add,show r+(5184-r)=5184 by omega],Nat.mod_mul_right_div_self,Nat.mod_mod_of_dvd _ (Nat.pow_dvd_pow _ (show 81≤5184-r by omega))]
 def getC (table:Nat→Nat) (j:Nat):Int:=
  let x:=if j<65536 then 65536-j else j-65536
  let b:=if x=65536 then encoded (mark 32) else slot table x
@@ -9020,19 +9034,24 @@ def read (bits i k:Nat):Int:=
  Int.ofNat ((bits>>>(164*i+82*k)) % 2^82) - 1000000000000000000000000
 def rounded (a:Int):Int:=
  1000000000000000000000000 - a/49152000000000000000000000000
-def check (f g:Nat→Int) (lo bits:Nat) (a b:Int):
-  Nat→Int→Int→Bool
- | 0,x,y=>x==a && y==b
- | m+1,x,y=>
+noncomputable def check (f g:Nat→Int) (lo bits:Nat) (a b:Int):
+  Nat→Int→Int→Bool:=
+ Nat.rec (fun x y=>x==a && y==b) (fun m go x y=>
+   let u:=x+f (Nat.add lo m)
+   let v:=y+g (Nat.add lo m)
+   (read bits m 0==rounded u && read bits m 1==rounded v) &&
+    go u v)
+lemma checkZ (f g:Nat→Int) (lo bits:Nat) (a b:Int) (x y:Int):check f g lo bits a b 0 x y=(x==a && y==b):=rfl
+lemma checkS (f g:Nat→Int) (lo bits:Nat) (a b:Int) (m:Nat) (x y:Int):check f g lo bits a b (m+1) x y=(
    let u:=x+f (lo+m)
    let v:=y+g (lo+m)
    (read bits m 0==rounded u && read bits m 1==rounded v) &&
-    check f g lo bits a b m u v
+    check f g lo bits a b m u v):=rfl
 structure Data where
  first:Nat→Int
  second:Nat→Int
  code:Nat→Nat
-def Data.test (d:Data) (f g:Nat→Int) (r:Nat):Bool:=
+noncomputable def Data.test (d:Data) (f g:Nat→Int) (r:Nat):Bool:=
  check f g (width*r) (d.code r) (d.first r) (d.second r) width
   (d.first (r+1)) (d.second (r+1))
 def Data.get (d:Data) (k n:Nat):Int:=
@@ -9187,7 +9206,7 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries3:=eval% proposeBlocks (cell3 smallQ2 smallP 2) (cell3 smallQ2 smallP 3) stripePair 164
 def grid3:Stp.Data:=readProposal entries3
-def run3 (i:Nat):=
+noncomputable def run3 (i:Nat):=
  grid3.test (cell3 smallQ2 smallP 2) (cell3 smallQ2 smallP 3) i
 end D7Q.Stp
 end
@@ -9241,13 +9260,13 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries4k2:=eval% proposeBlocks (hCel layer3 smallP 4 2) (hCel layer3 smallP 4 3) stripePair 164
 def grid4k2:Stp.Data:=readProposal entries4k2
-def run4k2 (r:Nat):=grid4k2.test
+noncomputable def run4k2 (r:Nat):=grid4k2.test
   (hCel layer3 smallP 4 2) (hCel layer3 smallP 4 3) r
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries4k4:=eval% proposeBlocks (hCel layer3 smallP 4 4) (hCel layer3 smallP 4 1) stripePair 164
 def grid4k4:Stp.Data:=readProposal entries4k4
-def run4k4 (r:Nat):=grid4k4.test
+noncomputable def run4k4 (r:Nat):=grid4k4.test
   (hCel layer3 smallP 4 4) (hCel layer3 smallP 4 1) r
 def layer4 (k:Nat):Nat→Int:=
  if k=1 then fun _=>1000000000000000000000000
@@ -9313,13 +9332,13 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries5k2:=eval% proposeBlocks (hCel layer4 smallP 5 2) (hCel layer4 smallP 5 3) stripePair 164
 def grid5k2:Stp.Data:=readProposal entries5k2
-def run5k2 (r:Nat):=grid5k2.test
+noncomputable def run5k2 (r:Nat):=grid5k2.test
   (hCel layer4 smallP 5 2) (hCel layer4 smallP 5 3) r
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries5k4:=eval% proposeBlocks (hCel layer4 smallP 5 4) (hCel layer4 smallP 5 5) stripePair 164
 def grid5k4:Stp.Data:=readProposal entries5k4
-def run5k4 (r:Nat):=grid5k4.test
+noncomputable def run5k4 (r:Nat):=grid5k4.test
   (hCel layer4 smallP 5 4) (hCel layer4 smallP 5 5) r
 def layer5 (k:Nat):Nat→Int:=
  if k=1 then fun _=>1000000000000000000000000
@@ -9330,19 +9349,19 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries6k2:=eval% proposeBlocks (hCel layer5 smallP 6 2) (hCel layer5 smallP 6 3) stripePair 164
 def grid6k2:Stp.Data:=readProposal entries6k2
-def run6k2 (r:Nat):=grid6k2.test
+noncomputable def run6k2 (r:Nat):=grid6k2.test
   (hCel layer5 smallP 6 2) (hCel layer5 smallP 6 3) r
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries6k4:=eval% proposeBlocks (hCel layer5 smallP 6 4) (hCel layer5 smallP 6 5) stripePair 164
 def grid6k4:Stp.Data:=readProposal entries6k4
-def run6k4 (r:Nat):=grid6k4.test
+noncomputable def run6k4 (r:Nat):=grid6k4.test
   (hCel layer5 smallP 6 4) (hCel layer5 smallP 6 5) r
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 30000000 in
 def entries6k6:=eval% proposeBlocks (hCel layer5 smallP 6 6) (hCel layer5 smallP 6 1) stripePair 164
 def grid6k6:Stp.Data:=readProposal entries6k6
-def run6k6 (r:Nat):=grid6k6.test
+noncomputable def run6k6 (r:Nat):=grid6k6.test
   (hCel layer5 smallP 6 6) (hCel layer5 smallP 6 1) r
 def layer6 (k:Nat):Nat→Int:=
  if k=1 then fun _=>1000000000000000000000000
@@ -10885,11 +10904,11 @@ lemma check_ok (f g:ℕ→ℤ) (lo bits:ℕ) (a b:ℤ) (m:ℕ)
   a=sSpec f lo∧b=sSpec g lo∧Values f g lo bits m:=by
  induction m with
  | zero=>
-  simp only [Nat.add_zero,check,Bool.and_eq_true,beq_iff_eq] at h
+  simp only [Nat.add_zero,checkZ,Bool.and_eq_true,beq_iff_eq] at h
   exact ⟨h.1.symm,h.2.symm,fun j hj=>by omega⟩
  | succ m ih=>
   have hn:lo+m<65536:=by omega
-  rw [check,←Nat.add_assoc,←suffixSpec_step f _ hn,←suffixSpec_step g _ hn] at h
+  rw [checkS,←Nat.add_assoc,←suffixSpec_step f _ hn,←suffixSpec_step g _ hn] at h
   simp only [Bool.and_eq_true,beq_iff_eq] at h
   obtain ⟨ea,eb,p⟩:=ih hn.le h.2
   refine ⟨ea,eb,?_⟩
@@ -11984,13 +12003,17 @@ lemma validE (bits i k a:Nat):valid bits i k a=(
  apply Bool.eq_iff_iff.mpr
  unfold valid
  simp only [D7Q.mask82,Nat.beq_eq,beq_iff_eq] <;> rfl
-def loop (f g:Nat→Nat×Nat) (lo bits:Nat) (a b:Int):Nat→Nat→Nat→Bool
- | 0,x,y=>(x:Int)==a+off && (y:Int)==b+off
- | m+1,x,y=>
+noncomputable def loop (f g:Nat→Nat×Nat) (lo bits:Nat) (a b:Int):Nat→Nat→Nat→Bool:=
+ Nat.rec (fun x y=>(x:Int)==a+off && (y:Int)==b+off) (fun m go x y=>
+  let u:=accu x (f (Nat.add lo m))
+  let v:=accu y (g (Nat.add lo m))
+  valid bits m 0 u && valid bits m 1 v && go u v)
+lemma loopZ (f g:Nat→Nat×Nat) (lo bits:Nat) (a b:Int) (x y:Nat):loop f g lo bits a b 0 x y=((x:Int)==a+off && (y:Int)==b+off):=rfl
+lemma loopS (f g:Nat→Nat×Nat) (lo bits:Nat) (a b:Int) (m:Nat) (x y:Nat):loop f g lo bits a b (m+1) x y=(
   let u:=accu x (f (lo+m))
   let v:=accu y (g (lo+m))
-  valid bits m 0 u && valid bits m 1 v && loop f g lo bits a b m u v
-def tst (data:Stp.Data) (r:Nat) (f g:Nat→Nat×Nat):=
+  valid bits m 0 u && valid bits m 1 v && loop f g lo bits a b m u v):=rfl
+noncomputable def tst (data:Stp.Data) (r:Nat) (f g:Nat→Nat×Nat):=
  let x:=data.first (r+1)+off
  let y:=data.second (r+1)+off
  decide (0≤x∧0≤y) && loop f g (512*r) (data.code r) (data.first r) (data.second r) 512 x.toNat y.toNat
@@ -12014,14 +12037,14 @@ lemma loop_ok (f g:Nat→Nat×Nat) (lo bits:Nat) (a b:Int) (m x y:Nat)
   Stp.check (fun n=>signed (f n)) (fun n=>signed (g n)) lo bits a b m ((x:Int)-off) ((y:Int)-off)=true:=by
  induction m generalizing x y with
  | zero=>
-  simp only [loop,Bool.and_eq_true,beq_iff_eq] at h
-  simp only [Stp.check,Bool.and_eq_true,beq_iff_eq]
+  simp only [loopZ,Bool.and_eq_true,beq_iff_eq] at h
+  simp only [Stp.checkZ,Bool.and_eq_true,beq_iff_eq]
   constructor<;>omega
  | succ m ih=>
-  simp only [loop,Bool.and_eq_true] at h
+  simp only [loopS,Bool.and_eq_true] at h
   obtain ⟨ux,rx⟩:=step _ _ _ _ _ h.1.1
   obtain ⟨uy,ry⟩:=step _ _ _ _ _ h.1.2
-  simp only [Stp.check,←ux,←uy,rx,ry,ih _ _ h.2,beq_self_eq_true,Bool.and_self]
+  simp only [Stp.checkS,←ux,←uy,rx,ry,ih _ _ h.2,beq_self_eq_true,Bool.and_self]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 3000000 in
 lemma tst_ok (data:Stp.Data) (r:Nat) (f g:Nat→Nat×Nat) (h:tst data r f g=true):
@@ -12073,7 +12096,7 @@ lemma aa_ok (hr:Match q raw D) (hd:500000000000000000000000≤hRt D) (t:ℕ):
    Int.ofNat_eq_natCast,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,
    u (2*n) (by omega) (by omega),u (2*n+1) (by omega) (by omega),u (2*n+2) (by omega) (by omega)]
   ring
-def pair (q:ℕ→Stp.Data) (raw:ℕ→ℕ→ℤ) (D i j:ℕ) (data:Stp.Data) (r:ℕ):=
+noncomputable def pair (q:ℕ→Stp.Data) (raw:ℕ→ℕ→ℤ) (D i j:ℕ) (data:Stp.Data) (r:ℕ):=
  tst data r (aa q raw D i) (aa q raw D j)
 lemma ok (hr:Match q raw D) (hd:500000000000000000000000≤hRt D) {i j r:ℕ} {data:Stp.Data}
  (h:pair q raw D i j data r=true):
@@ -12181,8 +12204,8 @@ def q4 (_:ℕ):=grid3
 lemma match4:Grp.Pos.Match q4 layer3 4:=by
  intro t h l
  interval_cases t<;>rfl
-def p42:=Grp.Pos.pair q4 layer3 4 2 3 grid4k2
-def p44:=Grp.Pos.pair q4 layer3 4 4 1 grid4k4
+noncomputable def p42:=Grp.Pos.pair q4 layer3 4 2 3 grid4k2
+noncomputable def p44:=Grp.Pos.pair q4 layer3 4 4 1 grid4k4
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 900000000 in
 lemma twin4 (i:ℕ) (h:i<128):(run4k2 i && run4k4 i)=true:=by
@@ -12686,8 +12709,8 @@ def q5 (t:ℕ):=if t=1 then grid4k2 else grid4k4
 lemma match5:Grp.Pos.Match q5 layer4 5:=by
  intro t h l
  interval_cases t<;>rfl
-def p52:=Grp.Pos.pair q5 layer4 5 2 3 grid5k2
-def p54:=Grp.Pos.pair q5 layer4 5 4 5 grid5k4
+noncomputable def p52:=Grp.Pos.pair q5 layer4 5 2 3 grid5k2
+noncomputable def p54:=Grp.Pos.pair q5 layer4 5 4 5 grid5k4
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 900000000 in
 lemma twin5 (i:ℕ) (h:i<128):(run5k2 i && run5k4 i)=true:=by
@@ -12722,9 +12745,9 @@ def q6 (t:ℕ):=if t=1 then grid5k2 else grid5k4
 lemma match6:Grp.Pos.Match q6 layer5 6:=by
  intro t h l
  interval_cases t<;>rfl
-def p62:=Grp.Pos.pair q6 layer5 6 2 3 grid6k2
-def p64:=Grp.Pos.pair q6 layer5 6 4 5 grid6k4
-def p66:=Grp.Pos.pair q6 layer5 6 6 1 grid6k6
+noncomputable def p62:=Grp.Pos.pair q6 layer5 6 2 3 grid6k2
+noncomputable def p64:=Grp.Pos.pair q6 layer5 6 4 5 grid6k4
+noncomputable def p66:=Grp.Pos.pair q6 layer5 6 6 1 grid6k6
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 900000000 in
 lemma twin6 (i:ℕ) (h:i<128):(run6k2 i && run6k4 i && run6k6 i)=true:=by
